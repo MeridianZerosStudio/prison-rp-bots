@@ -225,7 +225,7 @@
 <h3>Ticket transcripts</h3>
 <p>When a ticket is closed, we read the messages of that ticket channel to build its transcript.</p>
 <h3>Direct message relay</h3>
-<p>When you send a direct message to the Bot, it is forwarded to a private staff channel. When staff answer in that channel, we read their reply to send it to you.</p>
+<p>When you send a direct message to the Bot, it is forwarded to a private staff channel. The first time you write, the Bot tells you that staff can read your messages. When staff answer in that channel, we read their reply to send it to you.</p>
 <p><strong>What we store.</strong> The parsed fields, the extracted evidence links, and the message ID and jump link needed to point back to the original message. Apart from ticket transcripts, we do <strong>not</strong> keep message text in our database, and we do not store messages from channels or threads that have not been configured for these features. Text from a relayed direct message stays in the staff channel on Discord; our database only keeps who the conversation is with, its staff channel and message IDs.</p>
 <p><strong>Ticket transcripts.</strong> When a ticket is closed, StaffForge can save a transcript: an HTML copy of that ticket&#39;s messages. The transcript is sent to the configured transcript channel and to the person who opened the ticket. Our own copy is deleted after 30 days (see Section 7); the copies sent on Discord stay there until they are deleted on Discord.</p>
 <p><strong>What we never do.</strong> We never monitor general chat, never build behavioral or advertising profiles, and never use message content to train machine learning or AI models.</p>
@@ -396,6 +396,10 @@
 <td>While the server uses the Bot, or until they are changed</td>
 </tr>
 <tr>
+<td>All data of a server that removed the Bot</td>
+<td>90 days after the removal</td>
+</tr>
+<tr>
 <td>Short-lived operational state (cooldowns, timers, timed access)</td>
 <td>Until it expires or is replaced</td>
 </tr>
@@ -412,7 +416,7 @@
 <td>Encrypted, deleted after 30 days</td>
 </tr>
 </tbody></table></div>
-<p>If a server removes the Bot, we keep that server&#39;s data until its owner asks us to delete it, so a re-added Bot can resume where it left off. Server owners can request deletion at any time (see Section 10).</p>
+<p>If a server removes the Bot, we delete that server&#39;s data 90 days later, including its sanctions and block lists. For servers that removed the Bot before 19 December 2026, the 90 days start on that date. If the Bot is added back before then, the data is kept so it can resume where it left off. Server owners can ask for an earlier deletion at any time (see Section 10).</p>
 <p>Staff decisions on sanctions that we send to the Roblox game are stored in the game&#39;s own data store, and are not covered by the automatic deletion above. You can ask us to delete them.</p>
 <p>After we delete data, copies may remain in encrypted backups for up to 30 days.</p>
 <h2>8. Security</h2>
